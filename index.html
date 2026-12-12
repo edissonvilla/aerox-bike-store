@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport: sin esto, el móvil renderiza a ~980px y las media queries no sirven -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Aerox — Bike Store</title>
+    <meta
+      name="description"
+      content="Road, trail and kids bikes, accessories and repair services."
+    />
+
+    <!-- preconnect: abre la conexión con Google Fonts antes de pedir la fuente (carga más rápida) -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <!-- Outfit para títulos (geométrica y ancha, como la referencia), Inter para el texto -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:ital,wght@0,500;0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet"> -->
+    <link
+      rel="stylesheet"
+      href="styles.css"
+    />
+  </head>
+  <body>
+    <!-- Enlace de salto: invisible hasta que alguien navega con teclado (Tab). Accesibilidad básica. -->
+    <a
+      class="skip-link"
+      href="#main"
+      >Skip to content</a
+    >
+
+    <!-- ============ HEADER ============
+       <header> = cabecera del sitio. Contiene dos barras: la superior (utilidades) y la principal. -->
+    <header class="site-header">
+      <!-- Barra superior: enlaces secundarios + redes sociales -->
+      <div class="topbar">
+        <div class="container topbar__inner">
+          <!-- Son navegación, pero secundaria: un <nav> con aria-label para distinguirlo del principal -->
+          <nav aria-label="Utility">
+            <ul class="topbar__links">
+              <li><a href="#">Shipping</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Track Order</a></li>
+            </ul>
+          </nav>
+          <div class="topbar__social">
+            <span>Follow Us:</span>
+            <!-- Enlaces solo con ícono: aria-label obligatorio, si no el lector de pantalla lee "link" y ya -->
+            <a
+              href="#"
+              aria-label="Facebook"
+              >f</a
+            >
+            <a
+              href="#"
+              aria-label="Twitter"
+              >t</a
+            >
+            <a
+              href="#"
+              aria-label="Instagram"
+              >ig</a
+            >
+            <a
+              href="#"
+              aria-label="Pinterest"
+              >p</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra principal: nav | logo | acciones. Grid de 3 columnas para centrar el logo de verdad. -->
+      <div class="container navbar">
+        <!-- El logo es un enlace al inicio. No es <h1>: el h1 debe describir el contenido de ESTA página. -->
+        <a
+          href="#"
+          class="logo"
+          aria-label="Aerox home"
+        >
+          <span class="logo__tag">Bike Store</span>
+          <span class="logo__name">AEROX</span>
+        </a>
+
+        <nav
+          aria-label="Main"
+          class="navbar__nav"
+        >
+          <ul class="navbar__menu">
+            <!-- aria-current="page" marca la página actual (y lo reutilizo en CSS para pintarla naranja) -->
+            <li>
+              <a
+                href="#"
+                aria-current="page"
+                >Home</a
+              >
+            </li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Accessories</a></li>
+            <li><a href="#">Team</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="navbar__actions">
+          <!-- <button> para acciones (abrir buscador), <a> para ir a otra URL. No intercambiarlos. -->
+          <button
+            class="icon-btn"
+            aria-label="Search"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle
+                cx="11"
+                cy="11"
+                r="7"
+              />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+          <a
+            href="#"
+            class="icon-btn"
+            aria-label="Wishlist"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"
+              />
+            </svg>
+          </a>
+          <a
+            href="#"
+            class="icon-btn"
+            aria-label="Account"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle
+                cx="12"
+                cy="8"
+                r="4"
+              />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+          </a>
+          <a
+            href="#"
+            class="icon-btn icon-btn--cart"
+            aria-label="Cart, 0 items"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M6 7h12l-1 13H7z" />
+              <path d="M9 7a3 3 0 0 1 6 0" />
+            </svg>
+            <span
+              class="badge"
+              aria-hidden="true"
+              >0</span
+            >
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ MAIN ============
+       Un solo <main> por página: el contenido único de esta página. -->
+    <main id="main">
+      <!-- HERO. aria-labelledby conecta la sección con su título: así la sección tiene nombre accesible. -->
+      <section
+        class="hero"
+        aria-labelledby="hero-title"
+      >
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <!-- "Eyebrow": texto pequeño encima del título. Es un <p>, no un heading: no estructura nada. -->
+            <p class="eyebrow">XC Carbon Series 2026</p>
+            <!-- El ÚNICO h1 de la página -->
+            <h1
+              id="hero-title"
+              class="hero__title"
+            >
+              Vortex Carbon SL
+            </h1>
+            <p class="hero__price">
+              <!-- <del> = precio tachado con significado (eliminado), no solo decoración -->
+              <del>$2350.00</del>
+              <!-- <ins> = el precio nuevo que reemplaza al anterior -->
+              <ins>$1395.00</ins>
+            </p>
+            <p class="hero__text">
+              Built with a stiff carbon frame for fast climbs and sharp
+              cornering when the trail gets rough.
+            </p>
+            <div class="btn-group">
+              <a
+                href="#"
+                class="btn btn--primary"
+                >Shop now</a
+              >
+              <a
+                href="#"
+                class="btn btn--outline-light"
+                >Explore products</a
+              >
+            </div>
+          </div>
+
+          <!-- <figure> porque la imagen es contenido principal, no decoración -->
+          <figure class="hero__media">
+            <!-- width/height reservan el espacio antes de que cargue la imagen (evita saltos de layout / CLS) -->
+            <img
+              src="images/pexels-santiago-quintero-alzate-325935375-32235157.jpg"
+              alt="Black and orange carbon mountain bike, side view"
+              width="900"
+              height="600"
+            />
+          </figure>
+
+          <!-- Controles del slider. Sin JS no funcionan; los dejo semánticamente correctos para conectarlos luego. -->
+          <div class="hero__controls">
+            <button
+              class="arrow"
+              aria-label="Previous slide"
+            >
+              ‹
+            </button>
+            <button
+              class="arrow"
+              aria-label="Next slide"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORÍAS: 3 tarjetas. Uso <article> porque cada una tiene sentido por sí sola. -->
+      <section
+        class="categories"
+        aria-label="Bike categories"
+      >
+        <article class="cat-card">
+          <img
+            class="cat-card__img"
+            src="images/pexels-javier-piva-flos-3164658-11049379.jpg"
+            alt=""
+            loading="lazy"
+          />
+          <!-- alt="" a propósito: la imagen es de fondo/ambiente, el título ya dice todo. -->
+          <div class="cat-card__body">
+            <h2 class="cat-card__title">Singletrack Speed</h2>
+            <p class="cat-card__meta">
+              <span>The all-new</span> Trance Advanced Pro 29 series
+            </p>
+            <a
+              href="#"
+              class="btn btn--primary btn--sm"
+              >Learn more</a
+            >
+          </div>
+        </article>
+
+        <article class="cat-card">
+          <img
+            class="cat-card__img"
+            src="images/pexels-andiravsanjani-89641.jpg"
+            alt=""
+            loading="lazy"
+          />
+          <div class="cat-card__body">
+            <h2 class="cat-card__title">Trail Power</h2>
+            <p class="cat-card__meta">
+              <span>20% off</span> Trance X Advanced E+
+            </p>
+            <a
+              href="#"
+              class="btn btn--light btn--sm"
+              >Discover more</a
+            >
+          </div>
+        </article>
+
+        <article class="cat-card">
+          <img
+            class="cat-card__img"
+            src="images/pexels-runffwpu-18424637.jpg"
+            alt=""
+            loading="lazy"
+          />
+          <div class="cat-card__body">
+            <h2 class="cat-card__title">Road Bikes</h2>
+            <p class="cat-card__meta"><span>New styles</span> just in</p>
+            <a
+              href="#"
+              class="btn btn--primary btn--sm"
+              >Shop now</a
+            >
+          </div>
+        </article>
+      </section>
+
+      <!-- FEATURES -->
+      <section
+        class="features"
+        aria-labelledby="features-title"
+      >
+        <div class="container">
+          <!-- <hgroup>: agrupa un heading con su texto auxiliar (el eyebrow). Válido en HTML actual. -->
+          <hgroup class="section-head">
+            <p class="eyebrow">BUILT FOR SERIOUS RIDING</p>
+            <h2 id="features-title">Workshop & Rider Services</h2>
+          </hgroup>
+
+          <!-- Es una lista de 3 elementos del mismo tipo → <ul>. El lector anuncia "lista, 3 elementos". -->
+          <ul class="features__list">
+            <li class="feature">
+              <div
+                class="feature__icon"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 48 48">
+                  <circle
+                    cx="24"
+                    cy="24"
+                    r="10"
+                  />
+                  <circle
+                    cx="24"
+                    cy="24"
+                    r="3"
+                  />
+                  <path d="M24 6v8M24 34v8M6 24h8M34 24h8" />
+                </svg>
+              </div>
+              <!-- h3: cuelga del h2 de la sección. Nunca saltar niveles (h2 → h4) por tamaño: eso se arregla en CSS. -->
+              <h3 class="feature__title">Full Drivetrain & Service</h3>
+              <p class="feature__text">
+                Deep cleaning, bolt torque checks, and smooth shifting tuned
+                before every ride.
+              </p>
+            </li>
+            <li class="feature">
+              <div
+                class="feature__icon"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 48 48">
+                  <path d="M8 28c0-10 7-16 16-16s16 6 16 16H8z" />
+                  <path d="M14 28l-2 6h24l-2-6" />
+                  <path d="M18 18l4 10M26 16l2 12" />
+                </svg>
+              </div>
+              <h3 class="feature__title">Custom Builds & Parts</h3>
+              <p class="feature__text">
+                Cockpits, wheels, and components matched to your terrain and
+                riding style.
+              </p>
+            </li>
+            <li class="feature">
+              <div
+                class="feature__icon"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 48 48">
+                  <circle
+                    cx="12"
+                    cy="32"
+                    r="8"
+                  />
+                  <circle
+                    cx="36"
+                    cy="32"
+                    r="8"
+                  />
+                  <path d="M12 32l8-14h10l6 14M20 18l4 14" />
+                </svg>
+              </div>
+              <h3 class="feature__title">BFit & Doorstep Delivery</h3>
+              <p class="feature__text">
+                Dialed-in riding position and ready-to-roll delivery straight to
+                your door.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PROMOS: dos banners lado a lado -->
+      <section
+        class="promos"
+        aria-label="Featured collections"
+      >
+        <article class="promo">
+          <div class="promo__content">
+            <h2 class="promo__title">Super Bikes</h2>
+            <p class="promo__text">
+              Full-suspension machines built for aggressive descents, technical
+              climbs, and pure trail speed.
+            </p>
+            <a
+              href="#"
+              class="btn btn--outline-primary btn--sm"
+              >Shop now</a
+            >
+          </div>
+          <img
+            class="promo__img"
+            src="images/MY25_Joplin_angled_hero_resized.png.webp"
+            alt="White kids bike with orange details"
+            loading="lazy"
+          />
+        </article>
+
+        <article class="promo promo--alt">
+          <div class="promo__content">
+            <h2 class="promo__title">RIDER GEAR</h2>
+            <p class="promo__text">
+              Helmets, protection, and essentials built to keep you comfortable
+              and covered.
+            </p>
+            <a
+              href="#"
+              class="btn btn--outline-primary btn--sm"
+              >Shop now</a
+            >
+          </div>
+          <img
+            class="promo__img"
+            src="images/3pexels-traphitho-127818562.png"
+            alt="Cyclist wearing helmet and sport glasses"
+            loading="lazy"
+          />
+        </article>
+      </section>
+
+      <!-- SERVICES -->
+      <section
+        class="services"
+        aria-labelledby="services-title"
+      >
+        <div class="container services__inner">
+          <div class="services__content">
+            <hgroup>
+              <p class="eyebrow">WORKSHOP & CARE</p>
+              <h2
+                id="services-title"
+                class="services__title"
+              >
+                Precision Workshop <br />&amp; Support
+              </h2>
+            </hgroup>
+
+            <!-- <ol> y no <ul>: los servicios están numerados (01, 02…), el orden es parte del contenido.
+               Los números los genera CSS con counters, así no los escribo a mano en el HTML. -->
+            <ul class="services__list">
+              <li>
+                <h3>Drivetrain & Tune-Ups</h3>
+                <p>
+                  Complete mechanical checks, clean lubed chains, and crisp gear indexing before every ride.
+              </li>
+              <li>
+                <h3>Brake & Cockpit Setup</h3>
+                <p>
+                  Hydraulic bleeding, rotor truing, and component installations torqued to exact spec.
+                </p>
+              </li>
+              <li>
+                <h3>Rider Fit & Dial-In </h3>
+                <p> Reach, saddle height, and stance tuned for comfort, efficiency, and control</p>
+              </li>
+              <li>
+                <h3>Fast Local Dispatch </h3>
+                <p>Safe, ready-to-ride delivery straight to your door with zero hassle.</p>
+              </li>
+            </ul>
+
+            <a
+              href="#"
+              class="btn btn--primary"
+              >VIEW ALL BIKES</a
+            >
+          </div>
+
+          <figure class="services__media">
+            <img
+              src="images/pexels-kezia-rhesa-arman-11926079-7552106.png"
+              alt="Cyclist riding on mountain trail"
+              loading="lazy"
+              width="800"
+              height="560"
+            />
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <!-- La referencia termina aquí; un footer mínimo para cerrar la estructura semántica de la página. -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Aerox Bike Store. Study project.</p>
+      </div>
+    </footer>
+  </body>
+</html>

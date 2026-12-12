@@ -1,0 +1,857 @@
+/* =========================================================
+   1. TOKENS (custom properties)
+   Todo valor que se repite vive aquí. Si mañana cambia el naranja,
+   se cambia UNA línea. Es la base de cualquier design system.
+   ========================================================= */
+:root {
+  /* Color */
+  --c-primary: #00e5ff;
+  --c-primary-dark: #00b8d4;
+  --c-black: #0d0d0d;
+  --c-dark: #161616;
+  --c-dark-2: #1f1f1f;
+  --c-white: #ffffff;
+  --c-light: #f2f2f2;
+  --c-text: #222;
+  --c-muted: #8a8a8a;
+  --c-line: #e5e5e5;
+
+  /* Tipografía */
+  --f-head: "Space Grotesk", system-ui, sans-serif;
+  --f-body: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* clamp(mín, preferido, máx): tamaño fluido sin media queries.
+     El valor del medio usa vw, así crece con la pantalla pero nunca se sale del rango. */
+  --fs-hero: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --fs-h3: 1.0625rem;
+  --fs-small: 0.8125rem;
+  --fs-xs: 0.75rem;
+
+  /* Espaciado: escala fija en lugar de números al azar (8, 13, 27px...) */
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2rem;
+  --sp-6: 3rem;
+  --sp-8: 4rem;
+  --section-y: clamp(3.5rem, 2rem + 5vw, 6rem);
+
+  --container: 1200px;
+  --radius: 2px;
+  --transition: 200ms ease;
+}
+
+/* =========================================================
+   2. RESET MÍNIMO
+   ========================================================= */
+
+/* box-sizing: border-box → el padding y el borde ya NO suman al width.
+   Sin esto, width:100% + padding = desborde horizontal. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--c-text);
+  background: var(--c-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Quito los márgenes por defecto de headings, párrafos, listas y figure.
+   El espaciado lo controlo yo con la escala de tokens. */
+h1, h2, h3, p, ul, ol, figure, hgroup {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* display:block quita el espacio fantasma debajo de las imágenes (son inline por defecto).
+   max-width:100% evita que una imagen grande rompa el layout. */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+h1, h2, h3 {
+  font-family: var(--f-head);
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+/* Foco visible SOLO al navegar con teclado (no al hacer clic con el mouse).
+   Nunca pongas outline:none sin un reemplazo: dejas sin navegación a quien usa teclado. */
+:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   3. UTILIDADES Y COMPONENTES REUTILIZABLES
+   ========================================================= */
+
+/* Contenedor centrado. min() = toma el menor: 1200px o el ancho disponible menos el gutter. */
+.container {
+  width: min(var(--container), 100% - 2 * var(--sp-3));
+  margin-inline: auto; /* margin-inline = izquierda + derecha (propiedad lógica) */
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--sp-2);
+  top: -100px; /* fuera de pantalla... */
+  z-index: 100;
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--c-primary);
+  color: var(--c-white);
+}
+.skip-link:focus {
+  top: var(--sp-2); /* ...hasta que recibe foco con Tab */
+}
+
+.eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase; /* Mayúsculas por CSS, no en el HTML: el lector no lo deletrea como sigla */
+  color: var(--c-primary);
+  margin-bottom: var(--sp-2);
+}
+
+/* ---------- Botones ----------
+   Metodología BEM: bloque (.btn) + modificador (.btn--primary).
+   Una base común y variantes que solo cambian lo necesario. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* 44px = tamaño táctil mínimo recomendado (WCAG) */
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid transparent; /* borde transparente en todos: así todas las variantes miden lo mismo */
+  border-radius: var(--radius);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn--sm {
+  min-height: 38px;
+  padding: 0 var(--sp-2);
+}
+
+.btn--primary {
+  background: var(--c-primary);
+  color: var(--c-white);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); /* Sombra sutil para mejorar lectura en cian */
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.btn--primary:hover {
+  background: var(--c-primary-dark);
+  color: var(--c-white);
+}
+
+.btn--light {
+  background: var(--c-white);
+  color: var(--c-black);
+}
+.btn--light:hover {
+  background: var(--c-primary);
+  color: var(--c-white);
+}
+
+.btn--outline-light {
+  border-color: var(--c-white);
+  color: var(--c-white);
+}
+.btn--outline-light:hover {
+  background: var(--c-white);
+  color: var(--c-black);
+}
+
+.btn--outline-primary {
+  border-color: var(--c-primary);
+  color: var(--c-black);
+}
+.btn--outline-primary:hover {
+  background: var(--c-primary);
+  color: var(--c-white);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap; /* en móvil, si no caben, bajan a la siguiente línea en vez de desbordar */
+  gap: var(--sp-2);
+}
+
+/* =========================================================
+   4. HEADER
+   ========================================================= */
+.site-header {
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+.topbar {
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.topbar__inner,
+.topbar__links,
+.topbar__social {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.topbar__inner {
+  justify-content: space-between;
+  min-height: 36px;
+}
+
+.topbar a:hover {
+  color: var(--c-white);
+}
+
+/* Navbar: GRID de 3 columnas "1fr auto 1fr".
+   Las columnas laterales miden igual, así el logo queda centrado de verdad
+   aunque el menú y los íconos tengan anchos distintos. Con flex + space-between NO pasaría. */
+.navbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto  ;
+  align-items: center;
+  gap: var(--sp-6);
+  min-height: 80px;
+}
+
+.navbar__menu {
+  display: flex;
+  gap: var(--sp-4);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.navbar__menu a {
+  transition: color var(--transition);
+}
+
+/* Selector de atributo: estilo la página actual usando el mismo atributo que lee el lector de pantalla.
+   Una sola fuente de verdad: no hace falta una clase .active extra. */
+.navbar__menu a:hover,
+.navbar__menu a[aria-current="page"] {
+  color: var(--c-primary);
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.logo__tag {
+  font-size: 0.625rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+}
+
+.logo__name {
+  font-family: var(--f-head);
+  font-size: 2.75rem;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.navbar__actions {
+  display: flex;
+  justify-content: flex-end; /* empuja los íconos a la derecha de su columna */
+  gap: var(--sp-1);
+}
+
+.icon-btn {
+  position: relative; /* referencia para posicionar el badge del carrito */
+  display: grid;
+  place-items: center; /* centra en ambos ejes con una sola línea */
+  width: 40px;
+  height: 40px;
+}
+
+/* Íconos SVG con stroke = currentColor: heredan el color del texto.
+   Cambias el color del enlace y el ícono cambia solo. */
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-btn:hover {
+  color: var(--c-primary);
+}
+
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  font-size: 0.625rem;
+  border-radius: 50%;
+  background: var(--c-primary);
+  color: var(--c-black);
+}
+
+/* =========================================================
+   5. HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: hidden; /* recorta los adornos que salen del borde */
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+/* Adorno: el anillo gris de la referencia. Es decoración → va en un pseudo-elemento,
+   NO en el HTML. Si fuera un <div> vacío, ensuciaría la semántica. */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: -120px;
+  top: 60px;
+  width: 280px;
+  height: 280px;
+  border: 40px solid var(--c-dark-2);
+  border-radius: 50%;
+}
+
+.hero__inner {
+  position: relative; /* crea contexto para los controles absolutos */
+  display: grid;
+  gap: var(--sp-6);
+  padding-block: var(--section-y);
+}
+
+.hero__content {
+  position: relative; /* queda por encima del ::before */
+  z-index: 1;
+  max-width: 34rem;
+}
+
+.hero__title {
+  font-size: var(--fs-hero);
+  margin-bottom: var(--sp-3);
+}
+
+.hero__price {
+  display: flex;
+  align-items: baseline; /* alinea por la línea base del texto, no por el borde de la caja */
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-2);
+  font-family: var(--f-head);
+}
+
+.hero__price del {
+  color: var(--c-muted);
+  font-size: var(--fs-small);
+}
+
+.hero__price ins {
+  text-decoration: none; /* <ins> viene subrayado por defecto */
+  color: var(--c-primary);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.hero__text {
+  max-width: 28rem; /* ~60-75 caracteres por línea = lectura cómoda */
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-small);
+  color: #bdbdbd;
+}
+
+/* .hero__media ocupa todo el fondo de la sección */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Eliminamos la franja vertical de color */
+.hero__media::before {
+  content: none;
+  display: none;
+}
+
+/* Degradado oscuro sobre la imagen para que el texto blanco/cian se lea con claridad */
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(13, 13, 13, 0.92) 0%,
+    rgba(13, 13, 13, 0.72) 45%,
+    rgba(13, 13, 13, 0.25) 100%
+  );
+}
+
+/* La imagen llena todo el contenedor sin bordes ni deformarse */
+.hero__media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+  display: block;
+}
+
+
+.hero__controls {
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--c-white);
+  transition: color var(--transition);
+}
+
+.arrow:hover {
+  color: var(--c-primary);
+}
+
+/* =========================================================
+   6. CATEGORÍAS
+   ========================================================= */
+
+/* Grid auto-adaptable SIN media queries:
+   auto-fit + minmax(260px, 1fr) = "mete tantas columnas de mín. 260px como quepan".
+   Móvil: 1 columna. Tablet: 2. Desktop: 3. */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Técnica de "imagen de fondo con <img> real":
+   la imagen ocupa toda la tarjeta (position:absolute + inset:0)
+   y el contenido va encima. Ventaja sobre background-image: tiene alt, lazy loading y es indexable. */
+.cat-card {
+  position: relative;
+  isolation: isolate; /* nuevo contexto de apilamiento: los z-index negativos no se escapan de la tarjeta */
+  display: flex;
+  align-items: flex-end;
+  min-height: 300px;
+  padding: var(--sp-4) var(--sp-3);
+  background: var(--c-dark);
+  color: var(--c-white);
+  overflow: hidden;
+}
+
+.cat-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* llena la caja recortando lo que sobre, sin deformar */
+  z-index: -2;
+  transition: transform 600ms ease;
+  overflow: hidden;
+}
+
+
+
+/* Capa oscura encima de la foto para que el texto blanco tenga contraste suficiente */
+.cat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgb(13 13 13 / 0.78), rgb(13 13 13 / 0.35)  65%);
+}
+
+.cat-card:hover .cat-card__img {
+  transform: scale(1.05);
+}
+
+/* El body ocupa todo el alto: título arriba, botón abajo (como en la referencia) */
+.cat-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  min-height: 220px;
+}
+
+.cat-card__title {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.cat-card__meta {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: auto; /* margin auto en flex column = empuja el botón al fondo */
+}
+
+.cat-card__meta span {
+  color: var(--c-primary-dark);
+}
+
+/* =========================================================
+   7. FEATURES
+   ========================================================= */
+.features {
+  padding-block: var(--section-y);
+  text-align: center;
+}
+
+.section-head {
+  margin-bottom: var(--sp-6);
+}
+
+.section-head h2 {
+  font-size: var(--fs-h2);
+  color: var(--c-black);
+}
+
+.features__list {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.feature {
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.feature__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--sp-3);
+}
+
+/* Las esquinitas punteadas alrededor del ícono: un borde discontinuo en un pseudo-elemento */
+.features {
+  position: relative;
+  isolation: isolate; /* el ::before queda detrás del contenido, no detrás de toda la página */
+}
+
+.features::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* dos gradientes = líneas verticales + horizontales cada 48px */
+  background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
+background-size: 22px 22px;
+  /* mask: la cuadrícula se ve en el centro y se borra hacia los bordes */
+  mask: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+
+.feature__icon svg {
+  width: 60px;
+  height: 60px;
+  fill: none;
+  stroke: var(--c-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feature__title {
+  font-size: var(--fs-h3);
+  margin-bottom: var(--sp-1);
+  color: var(--c-black);
+}
+
+.feature__text {
+  max-width: 22rem;
+  margin-inline: auto;
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+
+/* =========================================================
+   8. PROMOS
+   ========================================================= */
+.promos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  padding: var(--sp-6) var(--sp-4) 0;
+  background: var(--c-light);
+  overflow: hidden;
+}
+
+.promo--alt {
+  background: #e8e8e8;
+}
+
+.promo__content {
+  position: relative;
+  z-index: 1;
+}
+
+.promo__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--c-black);
+}
+
+.promo__text {
+  margin: var(--sp-1) 0 var(--sp-3);
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+
+.promo__img {
+  margin-top: auto; /* imagen pegada al fondo de la tarjeta */
+  align-self: flex-end;
+  width: 75%;
+  max-height: 400px;
+  object-fit: contain;
+  object-position: bottom right;
+  filter: grayscale(1); /* la referencia usa fotos en B/N: lo hago por CSS, la foto original queda intacta */
+}
+
+/* =========================================================
+   9. SERVICES
+   ========================================================= */
+.services {
+  background: var(--c-dark);
+  color: var(--c-white);
+  padding-top: 3rem;
+  padding-bottom: 0%;
+  overflow: hidden;
+}
+
+.services__inner {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: center;
+}
+
+.services__title {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--sp-4);
+}
+
+/* CSS COUNTERS: numeración automática "01, 02, 03…".
+   Si agregas o quitas un servicio, los números se recalculan solos. */
+.services__list {
+  display: grid;
+  gap: var(--sp-3) var(--sp-4); /* gap fila / columna */
+  margin-bottom: var(--sp-4);
+  list-style: none;
+  padding-left: 0;
+}
+
+.services__list li {
+  position: relative;
+  padding-left: 1.15rem; /* Espacio para la viñeta */
+}
+
+/* Viñeta personalizada en cian */
+.services__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%; /* Usa 0 si prefieres viñeta cuadrada */
+  background-color: var(--c-primary);
+}
+
+.services__list h3 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+
+
+.services__list p {
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+
+.services__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 72% at 55% 50%,
+    #000 58%,
+    rgba(0, 0, 0, 0.35) 82%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 72% at 55% 50%,
+    #000 58%,
+    rgba(0, 0, 0, 0.35) 82%,
+    transparent 100%
+  );
+}
+
+.services__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: contain;
+  object-position: center;
+}
+
+
+/* =========================================================
+   10. FOOTER
+   ========================================================= */
+.site-footer {
+  padding-block: var(--sp-3);
+  background: var(--c-black);
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+/* =========================================================
+   11. RESPONSIVE (mobile-first)
+   Todo lo de arriba es la versión MÓVIL. Aquí solo AGREGO cambios
+   para pantallas más grandes con min-width. Menos código y menos sobrescrituras
+   que hacerlo al revés (desktop-first con max-width).
+   ========================================================= */
+
+/* Móvil: oculto lo que no cabe. En un sitio real, el menú iría en un
+   botón hamburguesa (eso ya necesita JS o el truco de <details>). */
+@media (max-width: 767px) {
+  .topbar__links,
+  .topbar__social span,
+  .navbar__nav {
+    display: none;
+  }
+
+  .navbar {
+    grid-template-columns: auto 1fr; /* logo a la izquierda, íconos a la derecha */
+  }
+}
+
+/* Tablet en adelante */
+@media (min-width: 768px) {
+  .features__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  /* Línea divisoria entre features. El selector "li + li" = todo li que tenga un li antes,
+     o sea, todos menos el primero. Así no hay borde sobrante al inicio. */
+  .feature + .feature {
+    border-left: 1px solid var(--c-line);
+  }
+
+  .services__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  /* Hero en 2 columnas: texto | imagen */
+  .hero__inner {
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    min-height: 560px;
+  }
+
+  .hero__media::before {
+    inset: -6rem 22% -6rem 28%; /* franja alta que sale por arriba y por abajo */
+  }
+
+  /* Las flechas se posicionan encima del hero, abajo a la derecha */
+  .hero__controls {
+    position: absolute;
+    right: 0;
+    bottom: var(--sp-4);
+  }
+
+  .services__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* La bici "se sale" del contenedor por la derecha, como en la referencia */
+  .services__media {
+    margin-right: calc(-1 * var(--sp-8));
+  }
+}
+
+/* Respeta a quien desactivó las animaciones en su sistema operativo */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
