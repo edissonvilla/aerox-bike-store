@@ -5,17 +5,13 @@ Responsive landing page for a fictional bike store, built with semantic HTML and
 🔗 **Live demo:** [edissonvilla.github.io/aerox-bike-store](https://edissonvilla.github.io/aerox-bike-store/)
 
 ## Desktop preview
-
-<img width="1179" height="708" alt="Aerox bike store view: Hero and navigation" src="https://github.com/user-attachments/assets/a0161779-f069-4807-aeee-fed8b9d65e3b" />
-<img width="1184" height="696" alt="Aerox bike store view: Services" src="https://github.com/user-attachments/assets/797c1732-a3e6-49a0-bcdf-e11992f04123" />
-<img width="1178" height="679" alt="Aerox bike store view: Support" src="https://github.com/user-attachments/assets/8cb34067-da08-44c7-a591-1624c95b6cf1" />
-
+<img width="1184" height="714" alt="Aerox Bike Store view: Hero" src="https://github.com/user-attachments/assets/59b518ee-79fe-4d72-9732-dd4bf2c799dc" />
+<img width="1182" height="711" alt="Aerox Bike Store view: Services" src="https://github.com/user-attachments/assets/2a616582-f5ce-4209-ade1-56320eb1f38c" />
+<img width="1191" height="686" alt="Aerox Bike Store view: Support" src="https://github.com/user-attachments/assets/47bc88d7-56f7-4bb3-86bf-96dea5cf2396" />
 
 ## Mobile preview
-
-<img width="388" height="715" alt="Aerox bike store mobile view: Hero" src="https://github.com/user-attachments/assets/ab783a2d-c4fe-4be4-b07d-893d117c1602" />
-<img width="386" height="715" alt="Aerox bike store view: Services" src="https://github.com/user-attachments/assets/8314f83c-5cda-4872-8590-87affe761e07" />
-
+<img width="386" height="707" alt="Aerox Bike Store mobile view: Hero" src="https://github.com/user-attachments/assets/c88f58a0-a1f7-4557-b3c5-5a310cbd0a8c" />
+<img width="386" height="710" alt="Aerox Bike Store mobile view: Super bike" src="https://github.com/user-attachments/assets/abae8c01-3065-476a-a0d2-9b2cfd11a503" />
 
 ## About the project
 
