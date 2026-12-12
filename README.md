@@ -1,4 +1,4 @@
-# Aerox Bike Store 🚴
+# Aerox Bike Store 
 
 Responsive landing page for a fictional bike store, built with semantic HTML and modern CSS.
 
